@@ -106,8 +106,11 @@ public class Polynomial {
 	 * Returns the value of this polynomial for the given x.
 	 */
 	public double computePolynomial(double x) {
-		// TODO (Question 4): implement
-		return 0.0;
+		double result = 0;
+		for (int i = 0; i <= this.getDegree(); i++){
+			result = result + this.getCoefficient(i) * Math.pow(x, i);
+		}
+		return result;
 	}
 
 	/*
@@ -118,8 +121,14 @@ public class Polynomial {
 	 * @post: this polynomial is not changed
 	 */
 	public Polynomial getFirstDerivation() {
-		// TODO (Question 5): implement
-		return null;
+		if (this.getDegree() == 0) {
+    		return new Polynomial();
+		}
+		double[] result = new double[this.getDegree()];
+		for (int i = 0; i < this.getDegree(); i++){
+			result[i] = this.getCoefficient(i + 1) * (i + 1);
+		}
+		return new Polynomial(result);
 	}
 
 	/*
@@ -128,7 +137,8 @@ public class Polynomial {
 	 * is 0, and the value of the second derivative at x is not 0.
 	 */
 	public boolean isExtrema(double x) {
-		// TODO (Question 6): implement
-		return false;
+		Polynomial first_der = this.getFirstDerivation();
+		Polynomial second_der = first_der.getFirstDerivation();
+		return first_der.computePolynomial(x) == 0 && second_der.computePolynomial(x) != 0;
 	}
 }
